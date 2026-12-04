@@ -1,0 +1,782 @@
+After epoch 1: mean training loss 0.16005936348383937
+After epoch 1: 9794 correct of 10000 (accuracy = 0.9794); loss = 0.06983401349047198
+After epoch 2: mean training loss 0.03589477967451482
+After epoch 2: 9880 correct of 10000 (accuracy = 0.988); loss = 0.048095982428640126
+After epoch 3: mean training loss 0.02834262477660862
+After epoch 3: 9881 correct of 10000 (accuracy = 0.9881); loss = 0.04595186274498701
+After epoch 4: mean training loss 0.025603227906103712
+After epoch 4: 9856 correct of 10000 (accuracy = 0.9856); loss = 0.05653388282284141
+After epoch 5: mean training loss 0.026110746662598102
+After epoch 5: 9904 correct of 10000 (accuracy = 0.9904); loss = 0.037852619378827515
+After epoch 6: mean training loss 0.025663959220886077
+After epoch 6: 9894 correct of 10000 (accuracy = 0.9894); loss = 0.039008626384893434
+After epoch 7: mean training loss 0.02546127106140678
+After epoch 7: 9908 correct of 10000 (accuracy = 0.9908); loss = 0.03712389944703318
+After epoch 8: mean training loss 0.023604495692804147
+After epoch 8: 9896 correct of 10000 (accuracy = 0.9896); loss = 0.03833902785205282
+After epoch 9: mean training loss 0.02597443868377013
+After epoch 9: 9885 correct of 10000 (accuracy = 0.9885); loss = 0.043264042531372976
+After epoch 10: mean training loss 0.02580565329932142
+After epoch 10: 9900 correct of 10000 (accuracy = 0.99); loss = 0.035230884357588366
+After epoch 11: mean training loss 0.023421463225774156
+After epoch 11: 9875 correct of 10000 (accuracy = 0.9875); loss = 0.04137818799121305
+After epoch 12: mean training loss 0.02447731983983734
+After epoch 12: 9893 correct of 10000 (accuracy = 0.9893); loss = 0.03772279912722297
+After epoch 13: mean training loss 0.022149169472783493
+After epoch 13: 9909 correct of 10000 (accuracy = 0.9909); loss = 0.03036022377782501
+After epoch 14: mean training loss 0.024089777212163124
+After epoch 14: 9875 correct of 10000 (accuracy = 0.9875); loss = 0.04211589711601846
+After epoch 15: mean training loss 0.024680713079869746
+After epoch 15: 9919 correct of 10000 (accuracy = 0.9919); loss = 0.028411795271676966
+After epoch 16: mean training loss 0.02255553389841225
+After epoch 16: 9903 correct of 10000 (accuracy = 0.9903); loss = 0.031042938024038447
+After epoch 17: mean training loss 0.023157066323425776
+After epoch 17: 9917 correct of 10000 (accuracy = 0.9917); loss = 0.03230236726580188
+After epoch 18: mean training loss 0.02345920128049329
+After epoch 18: 9898 correct of 10000 (accuracy = 0.9898); loss = 0.034869623088743536
+After epoch 19: mean training loss 0.02092677015597777
+After epoch 19: 9896 correct of 10000 (accuracy = 0.9896); loss = 0.0349749844649341
+After epoch 20: mean training loss 0.022656759710807817
+After epoch 20: 9887 correct of 10000 (accuracy = 0.9887); loss = 0.0381540532381041
+After epoch 21: mean training loss 0.02288042935571866
+After epoch 21: 9875 correct of 10000 (accuracy = 0.9875); loss = 0.04334692798205651
+After epoch 22: mean training loss 0.02150018746770608
+After epoch 22: 9908 correct of 10000 (accuracy = 0.9908); loss = 0.03160056782129686
+After epoch 23: mean training loss 0.02199683500638154
+After epoch 23: 9926 correct of 10000 (accuracy = 0.9926); loss = 0.026538779759430326
+After epoch 24: mean training loss 0.020932881510137426
+After epoch 24: 9890 correct of 10000 (accuracy = 0.989); loss = 0.036177489750552926
+After epoch 25: mean training loss 0.02205890435531425
+After epoch 25: 9902 correct of 10000 (accuracy = 0.9902); loss = 0.029792477233568208
+After epoch 26: mean training loss 0.021075737409895132
+After epoch 26: 9863 correct of 10000 (accuracy = 0.9863); loss = 0.04360329238581471
+After epoch 27: mean training loss 0.02222141044680029
+After epoch 27: 9881 correct of 10000 (accuracy = 0.9881); loss = 0.037815359128871934
+After epoch 28: mean training loss 0.021473195358606367
+After epoch 28: 9927 correct of 10000 (accuracy = 0.9927); loss = 0.02643022088916041
+After epoch 29: mean training loss 0.02231919473153539
+After epoch 29: 9910 correct of 10000 (accuracy = 0.991); loss = 0.03286470530088991
+After epoch 30: mean training loss 0.022181163605321973
+After epoch 30: 9921 correct of 10000 (accuracy = 0.9921); loss = 0.025736749690549912
+After epoch 31: mean training loss 0.020116706644330407
+After epoch 31: 9915 correct of 10000 (accuracy = 0.9915); loss = 0.029713699875283054
+After epoch 32: mean training loss 0.02010364517045673
+After epoch 32: 9897 correct of 10000 (accuracy = 0.9897); loss = 0.033355026552453634
+After epoch 33: mean training loss 0.020397936879501987
+After epoch 33: 9910 correct of 10000 (accuracy = 0.991); loss = 0.031201495713903567
+After epoch 34: mean training loss 0.023302815890056082
+After epoch 34: 9878 correct of 10000 (accuracy = 0.9878); loss = 0.0409936055901926
+After epoch 35: mean training loss 0.02056834044313291
+After epoch 35: 9893 correct of 10000 (accuracy = 0.9893); loss = 0.03799516534607392
+After epoch 36: mean training loss 0.02056327301999166
+After epoch 36: 9881 correct of 10000 (accuracy = 0.9881); loss = 0.04085897963261232
+After epoch 37: mean training loss 0.020665581614205925
+After epoch 37: 9882 correct of 10000 (accuracy = 0.9882); loss = 0.04118918697757181
+After epoch 38: mean training loss 0.022452108735839527
+After epoch 38: 9866 correct of 10000 (accuracy = 0.9866); loss = 0.04286017639446072
+After epoch 39: mean training loss 0.019014665018476082
+After epoch 39: 9848 correct of 10000 (accuracy = 0.9848); loss = 0.05388161524664611
+After epoch 40: mean training loss 0.022275681199583536
+After epoch 40: 9851 correct of 10000 (accuracy = 0.9851); loss = 0.04807551714126021
+After epoch 41: mean training loss 0.02075910627473301
+After epoch 41: 9874 correct of 10000 (accuracy = 0.9874); loss = 0.0404815188923385
+After epoch 42: mean training loss 0.021846483145297194
+After epoch 42: 9886 correct of 10000 (accuracy = 0.9886); loss = 0.036074062630650584
+After epoch 43: mean training loss 0.020055135272850747
+After epoch 43: 9904 correct of 10000 (accuracy = 0.9904); loss = 0.03054197746736463
+After epoch 44: mean training loss 0.020319058810321925
+After epoch 44: 9846 correct of 10000 (accuracy = 0.9846); loss = 0.045699397195712664
+After epoch 45: mean training loss 0.019589168875245377
+After epoch 45: 9879 correct of 10000 (accuracy = 0.9879); loss = 0.04187396822788287
+After epoch 46: mean training loss 0.021809489534934983
+After epoch 46: 9898 correct of 10000 (accuracy = 0.9898); loss = 0.033813679827144366
+After epoch 47: mean training loss 0.02067364802516143
+After epoch 47: 9892 correct of 10000 (accuracy = 0.9892); loss = 0.03804058771405835
+After epoch 48: mean training loss 0.021060073459714963
+After epoch 48: 9915 correct of 10000 (accuracy = 0.9915); loss = 0.029261108396167402
+After epoch 49: mean training loss 0.020063680542613534
+After epoch 49: 9923 correct of 10000 (accuracy = 0.9923); loss = 0.02585818885068875
+After epoch 50: mean training loss 0.021402410704855962
+After epoch 50: 9885 correct of 10000 (accuracy = 0.9885); loss = 0.03729592206305824
+After epoch 51: mean training loss 0.020216990579501725
+After epoch 51: 9906 correct of 10000 (accuracy = 0.9906); loss = 0.027964336052828002
+After epoch 52: mean training loss 0.02204458319582045
+After epoch 52: 9904 correct of 10000 (accuracy = 0.9904); loss = 0.03246766094234772
+After epoch 53: mean training loss 0.020526315493625588
+After epoch 53: 9934 correct of 10000 (accuracy = 0.9934); loss = 0.022630638141417875
+After epoch 54: mean training loss 0.013567635356109047
+After epoch 54: 9957 correct of 10000 (accuracy = 0.9957); loss = 0.014117980957817054
+After epoch 55: mean training loss 0.004994350206494952
+After epoch 55: 9961 correct of 10000 (accuracy = 0.9961); loss = 0.0131851283510332
+After epoch 56: mean training loss 0.0038686585435061716
+After epoch 56: 9963 correct of 10000 (accuracy = 0.9963); loss = 0.01295832426083507
+After epoch 57: mean training loss 0.0034126114494089656
+After epoch 57: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012959687510156073
+After epoch 58: mean training loss 0.0031541740709508303
+After epoch 58: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.01295769706426654
+After epoch 59: mean training loss 0.0029668022355569218
+After epoch 59: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.01295434094266966
+After epoch 60: mean training loss 0.0028216021814538787
+After epoch 60: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012957002224284224
+After epoch 61: mean training loss 0.0027062166412360968
+After epoch 61: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012973336225259117
+After epoch 62: mean training loss 0.0026135407773350988
+After epoch 62: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012943238178268075
+After epoch 63: mean training loss 0.002536813633147782
+After epoch 63: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.01292682155035436
+After epoch 64: mean training loss 0.0024719160935880308
+After epoch 64: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012931230395333842
+After epoch 65: mean training loss 0.002418344848556444
+After epoch 65: 9962 correct of 10000 (accuracy = 0.9962); loss = 0.012949788724654354
+After epoch 66: mean training loss 0.002372228277187484
+After epoch 66: 9963 correct of 10000 (accuracy = 0.9963); loss = 0.012865164676331914
+After epoch 67: mean training loss 0.002331770582241006
+After epoch 67: 9963 correct of 10000 (accuracy = 0.9963); loss = 0.012935295208008029
+After epoch 68: mean training loss 0.002295678194980913
+After epoch 68: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01283139782375656
+After epoch 69: mean training loss 0.002259748231250948
+Restored from step 40800
+After epoch 69: mean training loss 0.002259748231250948
+After epoch 69: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012858451000647619
+After epoch 70: mean training loss 0.0022298091888660566
+After epoch 70: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012786558320512995
+After epoch 71: mean training loss 0.0022017101363356537
+After epoch 71: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012833015063079075
+After epoch 72: mean training loss 0.002179401404573582
+After epoch 72: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012757258963538333
+After epoch 73: mean training loss 0.0021551830076108067
+After epoch 73: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012783999155508353
+After epoch 74: mean training loss 0.0021360605795052836
+After epoch 74: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012715847926447168
+After epoch 75: mean training loss 0.0021181410952704027
+After epoch 75: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012775067322654649
+After epoch 76: mean training loss 0.0021041042836926257
+After epoch 76: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01267133315152023
+After epoch 77: mean training loss 0.002084980443275223
+After epoch 77: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012705424353480339
+After epoch 78: mean training loss 0.0020735710638109593
+After epoch 78: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012656238669878804
+After epoch 79: mean training loss 0.002061774978161945
+After epoch 79: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.01275541233655531
+After epoch 80: mean training loss 0.002053540279933562
+After epoch 80: 9963 correct of 10000 (accuracy = 0.9963); loss = 0.012658046837314032
+After epoch 81: mean training loss 0.0019922604174159157
+After epoch 81: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012444414137280545
+After epoch 82: mean training loss 0.001958581300956818
+After epoch 82: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012388010475551709
+After epoch 83: mean training loss 0.0019527242195908911
+After epoch 83: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012362404188606888
+After epoch 84: mean training loss 0.001951619448858158
+After epoch 84: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012349389225128106
+After epoch 85: mean training loss 0.0019518833600644333
+After epoch 85: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012341646592831238
+After epoch 86: mean training loss 0.0019528712387545965
+After epoch 86: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012337219910696149
+After epoch 87: mean training loss 0.0019540382639388555
+After epoch 87: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012335670741740613
+After epoch 88: mean training loss 0.0019552936111964904
+After epoch 88: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012334188737440854
+After epoch 89: mean training loss 0.001956777379285389
+After epoch 89: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012332032474223525
+After epoch 90: mean training loss 0.0019580277458104926
+After epoch 90: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012328574096318334
+After epoch 91: mean training loss 0.0019510343820244695
+After epoch 91: 9966 correct of 10000 (accuracy = 0.9966); loss = 0.012345464478130452
+After epoch 92: mean training loss 0.0019493629536009394
+After epoch 92: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012359518973971717
+After epoch 93: mean training loss 0.0019485135693685153
+After epoch 93: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012368939038133249
+After epoch 94: mean training loss 0.0019481142493896187
+After epoch 94: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012375096164178104
+After epoch 95: mean training loss 0.0019479680866546307
+After epoch 95: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012378968455595895
+After epoch 96: mean training loss 0.0019479596430513387
+After epoch 96: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012381013577687554
+After epoch 97: mean training loss 0.0019480334234928402
+After epoch 97: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012382172659272328
+After epoch 98: mean training loss 0.0019481423909504278
+After epoch 98: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012382793130236679
+After epoch 99: mean training loss 0.0019482849616906605
+After epoch 99: 9965 correct of 10000 (accuracy = 0.9965); loss = 0.012383051255601457
+After epoch 100: mean training loss 0.0019484462205825064
+After epoch 100: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012383056469261647
+After epoch 101: mean training loss 0.0019486175028335614
+After epoch 101: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012383042309083976
+After epoch 102: mean training loss 0.0019488025872851722
+After epoch 102: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01238277586060576
+After epoch 103: mean training loss 0.0019490004634523453
+After epoch 103: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012382641922449693
+After epoch 104: mean training loss 0.001949196873465553
+After epoch 104: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01238238528079819
+After epoch 105: mean training loss 0.0019494026864413172
+After epoch 105: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012382075803470798
+After epoch 106: mean training loss 0.0019496076520105514
+After epoch 106: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012381733135553076
+After epoch 107: mean training loss 0.001949814271259432
+After epoch 107: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01238138318003621
+After epoch 108: mean training loss 0.0019500217273404512
+After epoch 108: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380902972072363
+After epoch 109: mean training loss 0.0019502292088388155
+After epoch 109: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380379814421758
+After epoch 110: mean training loss 0.0019504421044257468
+After epoch 110: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379970146575943
+After epoch 111: mean training loss 0.0019506462040590122
+After epoch 111: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379622583976015
+After epoch 112: mean training loss 0.0019508594892492207
+After epoch 112: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379321638145485
+After epoch 113: mean training loss 0.0019510673028222906
+After epoch 113: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378799929865635
+After epoch 114: mean training loss 0.0019512759940698743
+After epoch 114: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378500115592033
+After epoch 115: mean training loss 0.001951481113016295
+After epoch 115: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378149275318719
+After epoch 116: mean training loss 0.0019516931387867469
+After epoch 116: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377823340357282
+After epoch 117: mean training loss 0.0019518990642003093
+After epoch 117: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377455101232044
+After epoch 118: mean training loss 0.0019521015948460749
+After epoch 118: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377065717009828
+After epoch 119: mean training loss 0.0019523115105888186
+After epoch 119: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376720936736092
+After epoch 120: mean training loss 0.0019525221397634596
+After epoch 120: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376240414450877
+After epoch 121: mean training loss 0.0019527196271034578
+After epoch 121: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375797009444795
+After epoch 122: mean training loss 0.0019529296001807477
+After epoch 122: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375370361842214
+After epoch 123: mean training loss 0.001953129146907789
+After epoch 123: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374830222106538
+After epoch 124: mean training loss 0.00195288723577202
+After epoch 124: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01238074893655721
+After epoch 125: mean training loss 0.001951812720023251
+After epoch 125: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380615209694952
+After epoch 126: mean training loss 0.001951766876736656
+After epoch 126: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380478724371641
+After epoch 127: mean training loss 0.0019517212425125762
+After epoch 127: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380348459118977
+After epoch 128: mean training loss 0.0019516763850697316
+After epoch 128: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380212018615566
+After epoch 129: mean training loss 0.001951631212044352
+After epoch 129: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012380071795196273
+After epoch 130: mean training loss 0.0019515865509553503
+After epoch 130: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379920767853037
+After epoch 131: mean training loss 0.0019515415159791398
+After epoch 131: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379775407607667
+After epoch 132: mean training loss 0.0019514968450918483
+After epoch 132: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237962384126149
+After epoch 133: mean training loss 0.001951451654022094
+After epoch 133: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379479806986638
+After epoch 134: mean training loss 0.0019514081483551612
+After epoch 134: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379335681325756
+After epoch 135: mean training loss 0.0019513638633846615
+After epoch 135: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379169056075626
+After epoch 136: mean training loss 0.0019513195455268335
+After epoch 136: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012379025774425827
+After epoch 137: mean training loss 0.001951275637256913
+After epoch 137: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378904787474311
+After epoch 138: mean training loss 0.001951231719770779
+After epoch 138: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237876148778014
+After epoch 139: mean training loss 0.0019511883012213124
+After epoch 139: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237859511980787
+After epoch 140: mean training loss 0.0019511440418621836
+After epoch 140: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378456978476607
+After epoch 141: mean training loss 0.0019511003475054167
+After epoch 141: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237831894075498
+After epoch 142: mean training loss 0.0019510572069945434
+After epoch 142: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378174984478392
+After epoch 143: mean training loss 0.001951013891278611
+After epoch 143: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012378034895518794
+After epoch 144: mean training loss 0.001950970373582095
+After epoch 144: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377888025948778
+After epoch 145: mean training loss 0.001950927435051805
+After epoch 145: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377760033705271
+After epoch 146: mean training loss 0.0019508838517746578
+After epoch 146: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377622658386827
+After epoch 147: mean training loss 0.0019508407036967887
+After epoch 147: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377498574205675
+After epoch 148: mean training loss 0.001950796997504464
+After epoch 148: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377367763547227
+After epoch 149: mean training loss 0.0019507542474699827
+After epoch 149: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012377227389952167
+After epoch 150: mean training loss 0.0019507106735060613
+After epoch 150: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237708909320645
+After epoch 151: mean training loss 0.001950668289209716
+After epoch 151: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376964344293811
+After epoch 152: mean training loss 0.001950625538593158
+After epoch 152: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376845193211921
+After epoch 153: mean training loss 0.0019505823557847178
+After epoch 153: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376733960700222
+After epoch 154: mean training loss 0.0019505398694309407
+After epoch 154: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376608623890206
+After epoch 155: mean training loss 0.0019504972058348358
+After epoch 155: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376481521641836
+After epoch 156: mean training loss 0.001950454621304137
+After epoch 156: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376340552000329
+After epoch 157: mean training loss 0.001950411641349395
+After epoch 157: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237623302906286
+After epoch 158: mean training loss 0.001950369644910097
+After epoch 158: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012376116577070207
+After epoch 159: mean training loss 0.0019503269897541032
+After epoch 159: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375982227385975
+After epoch 160: mean training loss 0.0019502844081337874
+After epoch 160: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237587132549379
+After epoch 161: mean training loss 0.0019502427239785902
+After epoch 161: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375736921676435
+After epoch 162: mean training loss 0.0019502002729374604
+After epoch 162: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375618611695244
+After epoch 163: mean training loss 0.0019501577662110019
+After epoch 163: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375514837913215
+After epoch 164: mean training loss 0.0019501151964262439
+After epoch 164: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.0123754062311491
+After epoch 165: mean training loss 0.001950073254702147
+After epoch 165: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375288560870104
+After epoch 166: mean training loss 0.0019500308233546093
+After epoch 166: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375183518161066
+After epoch 167: mean training loss 0.001949989058096738
+After epoch 167: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012375062585924752
+After epoch 168: mean training loss 0.0019499468903328913
+After epoch 168: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374927724595182
+After epoch 169: mean training loss 0.0019499058405441853
+After epoch 169: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374810017063283
+After epoch 170: mean training loss 0.0019498634282111502
+After epoch 170: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374704816029408
+After epoch 171: mean training loss 0.0019498216768261045
+After epoch 171: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374580657924525
+After epoch 172: mean training loss 0.0019497798762555855
+After epoch 172: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374473580275663
+After epoch 173: mean training loss 0.0019497376713358487
+After epoch 173: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374345631687902
+After epoch 174: mean training loss 0.0019496959327564886
+After epoch 174: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374248870764859
+After epoch 175: mean training loss 0.001949654523729502
+After epoch 175: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237412059563212
+After epoch 176: mean training loss 0.001949612763225256
+After epoch 176: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012374028371414169
+After epoch 177: mean training loss 0.0019495707355478469
+After epoch 177: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373923672712409
+After epoch 178: mean training loss 0.001949529622021752
+After epoch 178: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373797603650018
+After epoch 179: mean training loss 0.0019494880187752035
+After epoch 179: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373693546978757
+After epoch 180: mean training loss 0.0019494458266611522
+After epoch 180: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373583450098521
+After epoch 181: mean training loss 0.001949404451685647
+After epoch 181: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373474300839007
+After epoch 182: mean training loss 0.001949362315936014
+After epoch 182: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373354336014018
+After epoch 183: mean training loss 0.001949321706003199
+After epoch 183: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373256938881241
+After epoch 184: mean training loss 0.0019492798955373777
+After epoch 184: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373158492264337
+After epoch 185: mean training loss 0.0019492385021294468
+After epoch 185: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012373068545130081
+After epoch 186: mean training loss 0.0019491977179617
+After epoch 186: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372949286364019
+After epoch 187: mean training loss 0.0019491559193314364
+After epoch 187: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372851182008163
+After epoch 188: mean training loss 0.001949115163491418
+After epoch 188: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372741554281674
+After epoch 189: mean training loss 0.0019490738528353782
+After epoch 189: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372638385859318
+After epoch 190: mean training loss 0.0019490323241916484
+After epoch 190: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372520639328286
+After epoch 191: mean training loss 0.0019489912584928486
+After epoch 191: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372422873158938
+After epoch 192: mean training loss 0.0019489501184822681
+After epoch 192: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372320541762747
+After epoch 193: mean training loss 0.0019489084307375984
+After epoch 193: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012372210153844208
+After epoch 194: mean training loss 0.0019488673252635634
+After epoch 194: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237214266497176
+After epoch 195: mean training loss 0.0019488259818172082
+After epoch 195: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371994541608729
+After epoch 196: mean training loss 0.0019487853608249376
+After epoch 196: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371917651616968
+After epoch 197: mean training loss 0.0019487436017758834
+After epoch 197: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371816099621355
+After epoch 198: mean training loss 0.0019487029806866
+After epoch 198: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371725170523859
+After epoch 199: mean training loss 0.00194866265024757
+After epoch 199: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371626790845767
+After epoch 200: mean training loss 0.0019486210041213781
+After epoch 200: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237152014276944
+After epoch 201: mean training loss 0.001948579773985936
+After epoch 201: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371403407887555
+After epoch 202: mean training loss 0.0019485389492668523
+After epoch 202: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371315373457037
+After epoch 203: mean training loss 0.0019484984562344228
+After epoch 203: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237122343853116
+After epoch 204: mean training loss 0.0019484572610235773
+After epoch 204: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371105979545972
+After epoch 205: mean training loss 0.001948416215988497
+After epoch 205: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012371022189618087
+After epoch 206: mean training loss 0.0019483757760220518
+After epoch 206: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370914401835763
+After epoch 207: mean training loss 0.001948334532789886
+After epoch 207: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370816343463957
+After epoch 208: mean training loss 0.0019482948710598672
+After epoch 208: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370712514966726
+After epoch 209: mean training loss 0.001948253441369161
+After epoch 209: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370596115943044
+After epoch 210: mean training loss 0.001948213085027722
+After epoch 210: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370497344527394
+After epoch 211: mean training loss 0.0019481723794403175
+After epoch 211: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370414937613532
+After epoch 212: mean training loss 0.0019481308630201965
+After epoch 212: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370303088100627
+After epoch 213: mean training loss 0.0019480904610827566
+After epoch 213: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370215301634744
+After epoch 214: mean training loss 0.0019480496392740557
+After epoch 214: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012370131417410448
+After epoch 215: mean training loss 0.0019480092086208364
+After epoch 215: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01237001790490467
+After epoch 216: mean training loss 0.0019479682256739277
+After epoch 216: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369944346137345
+After epoch 217: mean training loss 0.0019479283459562188
+After epoch 217: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369850350660272
+After epoch 218: mean training loss 0.001947887579347783
+After epoch 218: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369749729987233
+After epoch 219: mean training loss 0.001947846941766329
+After epoch 219: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369650935870596
+After epoch 220: mean training loss 0.0019478065593284556
+After epoch 220: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369561936357059
+After epoch 221: mean training loss 0.0019477658228909908
+After epoch 221: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369458914618008
+After epoch 222: mean training loss 0.0019477259919707043
+After epoch 222: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369375765556469
+After epoch 223: mean training loss 0.0019476854813789638
+After epoch 223: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369287893525325
+After epoch 224: mean training loss 0.0019476451812079176
+After epoch 224: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369190992903895
+After epoch 225: mean training loss 0.0019476041263745477
+After epoch 225: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012369090234278702
+After epoch 226: mean training loss 0.0019475647720779913
+After epoch 226: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368998699821531
+After epoch 227: mean training loss 0.0019475232562399468
+After epoch 227: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368900587316602
+After epoch 228: mean training loss 0.0019474830554099753
+After epoch 228: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368801080738194
+After epoch 229: mean training loss 0.0019474425889590445
+After epoch 229: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236869950662367
+After epoch 230: mean training loss 0.0019474025318049826
+After epoch 230: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368605446536094
+After epoch 231: mean training loss 0.001947362597954149
+After epoch 231: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368504812475294
+After epoch 232: mean training loss 0.0019473215917241759
+After epoch 232: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368414318771101
+After epoch 233: mean training loss 0.0019472823534548904
+After epoch 233: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368312198668718
+After epoch 234: mean training loss 0.0019472412907634862
+After epoch 234: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368230744614265
+After epoch 235: mean training loss 0.0019472018416854552
+After epoch 235: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368112858384848
+After epoch 236: mean training loss 0.0019471604989181894
+After epoch 236: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012368026732001453
+After epoch 237: mean training loss 0.0019471216612146236
+After epoch 237: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367949292529374
+After epoch 238: mean training loss 0.0019470804447579819
+After epoch 238: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367841883096843
+After epoch 239: mean training loss 0.0019470409609493799
+After epoch 239: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367754113511183
+After epoch 240: mean training loss 0.0019470012592501006
+After epoch 240: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367651831591503
+After epoch 241: mean training loss 0.0019469605480359558
+After epoch 241: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367542261490599
+After epoch 242: mean training loss 0.00194692142821926
+After epoch 242: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367476170766167
+After epoch 243: mean training loss 0.0019468808391441901
+After epoch 243: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367368789273313
+After epoch 244: mean training loss 0.0019468414493409606
+After epoch 244: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236725385824684
+After epoch 245: mean training loss 0.0019468008319381625
+After epoch 245: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012367169231874869
+After epoch 246: mean training loss 0.0019467607891419903
+After epoch 246: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236706054827664
+After epoch 247: mean training loss 0.0019467212375214634
+After epoch 247: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366982902167365
+After epoch 248: mean training loss 0.001946680925708885
+After epoch 248: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366880135377869
+After epoch 249: mean training loss 0.0019466415757779033
+After epoch 249: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366768752108327
+After epoch 250: mean training loss 0.0019466010608205882
+After epoch 250: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366658119135536
+After epoch 251: mean training loss 0.001946561772977778
+After epoch 251: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366572587052361
+After epoch 252: mean training loss 0.001946522083405095
+After epoch 252: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366444611689075
+After epoch 253: mean training loss 0.0019464819583420953
+After epoch 253: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366358556901104
+After epoch 254: mean training loss 0.0019464423925577043
+After epoch 254: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236623311182484
+After epoch 255: mean training loss 0.0019464020209852607
+After epoch 255: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012366134902695194
+After epoch 256: mean training loss 0.0019463641356560401
+After epoch 256: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.0123660511005437
+After epoch 257: mean training loss 0.0019463227529195137
+After epoch 257: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365914720576257
+After epoch 258: mean training loss 0.0019462842978343058
+After epoch 258: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365805922891014
+After epoch 259: mean training loss 0.0019462438138240638
+After epoch 259: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365721520618536
+After epoch 260: mean training loss 0.0019462041216320358
+After epoch 260: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365606871317141
+After epoch 261: mean training loss 0.001946165271413823
+After epoch 261: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236551341775339
+After epoch 262: mean training loss 0.0019461250258609652
+After epoch 262: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365401760325767
+After epoch 263: mean training loss 0.001946085659437813
+After epoch 263: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365294313640333
+After epoch 264: mean training loss 0.0019460464278624084
+After epoch 264: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365200449130498
+After epoch 265: mean training loss 0.0019460068912788605
+After epoch 265: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012365103296469898
+After epoch 266: mean training loss 0.0019459670792760638
+After epoch 266: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364987331675365
+After epoch 267: mean training loss 0.0019459273135483575
+After epoch 267: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236487452930305
+After epoch 268: mean training loss 0.0019458884015330113
+After epoch 268: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364758485928178
+After epoch 269: mean training loss 0.001945848751347512
+After epoch 269: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364668307709508
+After epoch 270: mean training loss 0.0019458091565563032
+After epoch 270: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364562705042772
+After epoch 271: mean training loss 0.0019457696632404502
+After epoch 271: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364455276401714
+After epoch 272: mean training loss 0.001945730387912287
+After epoch 272: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236435499158688
+After epoch 273: mean training loss 0.001945691181657215
+After epoch 273: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364257836015895
+After epoch 274: mean training loss 0.0019456524535780772
+After epoch 274: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364142283913679
+After epoch 275: mean training loss 0.0019456127177303036
+After epoch 275: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012364067346788942
+After epoch 276: mean training loss 0.0019455731365208824
+After epoch 276: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363948072306811
+After epoch 277: mean training loss 0.0019455342507959964
+After epoch 277: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.0123638474883046
+After epoch 278: mean training loss 0.0019454950772342273
+After epoch 278: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363756186095998
+After epoch 279: mean training loss 0.0019454557013038236
+After epoch 279: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363659162656405
+After epoch 280: mean training loss 0.001945416473511917
+After epoch 280: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363551928428933
+After epoch 281: mean training loss 0.0019453767786035314
+After epoch 281: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363466139649972
+After epoch 282: mean training loss 0.001945338589430321
+After epoch 282: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363362556206993
+After epoch 283: mean training loss 0.0019452999228572784
+After epoch 283: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363257200922817
+After epoch 284: mean training loss 0.00194526066557349
+After epoch 284: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363173180492595
+After epoch 285: mean training loss 0.0019452225997035081
+After epoch 285: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012363064469536767
+After epoch 286: mean training loss 0.0019451831984527719
+After epoch 286: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362975763971917
+After epoch 287: mean training loss 0.001945144388882909
+After epoch 287: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236287748790346
+After epoch 288: mean training loss 0.0019451044754047568
+After epoch 288: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362777194357476
+After epoch 289: mean training loss 0.0019450660993849548
+After epoch 289: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362701757228933
+After epoch 290: mean training loss 0.001945026911465296
+After epoch 290: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362585075898096
+After epoch 291: mean training loss 0.0019449893052418095
+After epoch 291: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362506366916931
+After epoch 292: mean training loss 0.0019449491250755576
+After epoch 292: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362371396739036
+After epoch 293: mean training loss 0.0019449106202227995
+After epoch 293: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362306906143204
+After epoch 294: mean training loss 0.0019448727980488911
+After epoch 294: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362195910536684
+After epoch 295: mean training loss 0.0019448327503050677
+After epoch 295: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362099384190514
+After epoch 296: mean training loss 0.0019447944755665958
+After epoch 296: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012362012981320732
+After epoch 297: mean training loss 0.0019447555703421434
+After epoch 297: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361918981187046
+After epoch 298: mean training loss 0.0019447172241052614
+After epoch 298: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361807176494039
+After epoch 299: mean training loss 0.0019446773139255432
+After epoch 299: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361701595946215
+After epoch 300: mean training loss 0.001944639543168402
+After epoch 300: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236162002547644
+After epoch 301: mean training loss 0.001944600402979025
+After epoch 301: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361514479853213
+After epoch 302: mean training loss 0.0019445625399627413
+After epoch 302: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361413943581282
+After epoch 303: mean training loss 0.0019445230423783262
+After epoch 303: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361334034940228
+After epoch 304: mean training loss 0.0019444853338063694
+After epoch 304: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236124828690663
+After epoch 305: mean training loss 0.001944445889967028
+After epoch 305: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361132444348187
+After epoch 306: mean training loss 0.0019444071357914558
+After epoch 306: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012361053834902123
+After epoch 307: mean training loss 0.0019443688113824464
+After epoch 307: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360953198513016
+After epoch 308: mean training loss 0.0019443303605658003
+After epoch 308: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360868119285441
+After epoch 309: mean training loss 0.0019442908951896242
+After epoch 309: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360760900191963
+After epoch 310: mean training loss 0.001944253927601191
+After epoch 310: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236066626093816
+After epoch 311: mean training loss 0.001944213818157247
+After epoch 311: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360557229840197
+After epoch 312: mean training loss 0.001944176464457996
+After epoch 312: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360485835233703
+After epoch 313: mean training loss 0.0019441373340669088
+After epoch 313: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360366788925603
+After epoch 314: mean training loss 0.0019440988377512744
+After epoch 314: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01236027260136325
+After epoch 315: mean training loss 0.001944060884125065
+After epoch 315: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360184251447208
+After epoch 316: mean training loss 0.0019440222470439039
+After epoch 316: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012360086535918526
+After epoch 317: mean training loss 0.0019439827303479736
+After epoch 317: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359978042077273
+After epoch 318: mean training loss 0.0019439455476822332
+After epoch 318: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359891561209225
+After epoch 319: mean training loss 0.0019439062700257637
+After epoch 319: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359808727051131
+After epoch 320: mean training loss 0.0019438685219696102
+After epoch 320: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359692584141158
+After epoch 321: mean training loss 0.0019438291611731983
+After epoch 321: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359593344153836
+After epoch 322: mean training loss 0.0019437920174095779
+After epoch 322: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359518685843795
+After epoch 323: mean training loss 0.0019437530841484355
+After epoch 323: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359405480674468
+After epoch 324: mean training loss 0.0019437143361816804
+After epoch 324: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359331930638292
+After epoch 325: mean training loss 0.0019436762460585063
+After epoch 325: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359234287869185
+After epoch 326: mean training loss 0.0019436379146645776
+After epoch 326: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235916254343465
+After epoch 327: mean training loss 0.0019435990772520503
+After epoch 327: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012359028871287592
+After epoch 328: mean training loss 0.001943560963748799
+After epoch 328: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358967872569338
+After epoch 329: mean training loss 0.0019435227838888144
+After epoch 329: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235885317728389
+After epoch 330: mean training loss 0.0019434844217418382
+After epoch 330: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235878790204879
+After epoch 331: mean training loss 0.0019434461446750598
+After epoch 331: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358661778853275
+After epoch 332: mean training loss 0.0019434078278330465
+After epoch 332: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358558035339228
+After epoch 333: mean training loss 0.001943370046307488
+After epoch 333: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358498366666026
+After epoch 334: mean training loss 0.001943331818911247
+After epoch 334: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358429132727906
+After epoch 335: mean training loss 0.0019432939449325205
+After epoch 335: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358326325193047
+After epoch 336: mean training loss 0.0019432549974105011
+After epoch 336: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358230659156106
+After epoch 337: mean training loss 0.001943217575996338
+After epoch 337: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358117417315953
+After epoch 338: mean training loss 0.001943179690085041
+After epoch 338: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012358066849410534
+After epoch 339: mean training loss 0.0019431418722767073
+After epoch 339: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357974689221009
+After epoch 340: mean training loss 0.0019431027089982914
+After epoch 340: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235786766570527
+After epoch 341: mean training loss 0.0019430659156447897
+After epoch 341: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357815187424421
+After epoch 342: mean training loss 0.0019430271339175912
+After epoch 342: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357716458500362
+After epoch 343: mean training loss 0.0019429891132555592
+After epoch 343: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357625290751456
+After epoch 344: mean training loss 0.0019429511249957918
+After epoch 344: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357554258196615
+After epoch 345: mean training loss 0.0019429136050166562
+After epoch 345: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357445583911613
+After epoch 346: mean training loss 0.0019428747417987325
+After epoch 346: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357382829650305
+After epoch 347: mean training loss 0.0019428371793280045
+After epoch 347: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357308823848143
+After epoch 348: mean training loss 0.001942799069705264
+After epoch 348: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357207956374622
+After epoch 349: mean training loss 0.0019427616570222503
+After epoch 349: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357116189668886
+After epoch 350: mean training loss 0.0019427238962574241
+After epoch 350: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012357026648824104
+After epoch 351: mean training loss 0.0019426856081311901
+After epoch 351: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356943321065047
+After epoch 352: mean training loss 0.0019426471587697355
+After epoch 352: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356847371556796
+After epoch 353: mean training loss 0.0019426101350109093
+After epoch 353: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235675552743487
+After epoch 354: mean training loss 0.0019425719356513582
+After epoch 354: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356663462123834
+After epoch 355: mean training loss 0.0019425336504355073
+After epoch 355: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356593639706261
+After epoch 356: mean training loss 0.0019424950107350015
+After epoch 356: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356484598130919
+After epoch 357: mean training loss 0.001942458733295401
+After epoch 357: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356409832136706
+After epoch 358: mean training loss 0.0019424191295790176
+After epoch 358: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356314267963171
+After epoch 359: mean training loss 0.0019423827205901035
+After epoch 359: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235620808787644
+After epoch 360: mean training loss 0.0019423440091971618
+After epoch 360: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356154543813318
+After epoch 361: mean training loss 0.0019423063606761085
+After epoch 361: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012356033406686038
+After epoch 362: mean training loss 0.0019422687770565973
+After epoch 362: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355955606326461
+After epoch 363: mean training loss 0.0019422307479544543
+After epoch 363: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355856656795368
+After epoch 364: mean training loss 0.001942192362427401
+After epoch 364: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355788395507262
+After epoch 365: mean training loss 0.001942155347787775
+After epoch 365: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235569094598759
+After epoch 366: mean training loss 0.0019421161714126356
+After epoch 366: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355603008181788
+After epoch 367: mean training loss 0.0019420802172195788
+After epoch 367: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355528885964305
+After epoch 368: mean training loss 0.0019420412203180603
+After epoch 368: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355426190188154
+After epoch 369: mean training loss 0.0019420046877348795
+After epoch 369: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355335475876927
+After epoch 370: mean training loss 0.001941966363422883
+After epoch 370: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355227420921438
+After epoch 371: mean training loss 0.0019419288743908207
+After epoch 371: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355126118054614
+After epoch 372: mean training loss 0.0019418917440149623
+After epoch 372: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012355052846251055
+After epoch 373: mean training loss 0.0019418533611072538
+After epoch 373: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235496357199736
+After epoch 374: mean training loss 0.0019418158166809008
+After epoch 374: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354881801293231
+After epoch 375: mean training loss 0.001941778825809403
+After epoch 375: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354810604010709
+After epoch 376: mean training loss 0.0019417403898357103
+After epoch 376: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354724395554512
+After epoch 377: mean training loss 0.0019417033528831478
+After epoch 377: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354628394241444
+After epoch 378: mean training loss 0.001941665136643375
+After epoch 378: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354561709798872
+After epoch 379: mean training loss 0.0019416286094929092
+After epoch 379: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354483955423348
+After epoch 380: mean training loss 0.0019415900490518348
+After epoch 380: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.0123543908103602
+After epoch 381: mean training loss 0.0019415525218937546
+After epoch 381: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.01235430906759575
+After epoch 382: mean training loss 0.00194151523464825
+After epoch 382: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354217416141183
+After epoch 383: mean training loss 0.0019414779863048655
+After epoch 383: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354129636660218
+After epoch 384: mean training loss 0.0019414396094119487
+After epoch 384: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012354053783928976
+After epoch 385: mean training loss 0.0019414032116765157
+After epoch 385: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353947110241278
+After epoch 386: mean training loss 0.0019413649838922234
+After epoch 386: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353880095179192
+After epoch 387: mean training loss 0.0019413277756151121
+After epoch 387: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353809286723845
+After epoch 388: mean training loss 0.001941289499324436
+After epoch 388: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353729349561035
+After epoch 389: mean training loss 0.0019412526104133575
+After epoch 389: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353620993089863
+After epoch 390: mean training loss 0.001941214996331837
+After epoch 390: 9964 correct of 10000 (accuracy = 0.9964); loss = 0.012353569027036429
