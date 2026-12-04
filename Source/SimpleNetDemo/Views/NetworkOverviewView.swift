@@ -1,3 +1,19 @@
+/*
+  Copyright 2026 Warren Moore
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+*/
+
 import Cocoa
 import CoreGraphics
 import SimpleNet
@@ -34,7 +50,8 @@ class NetworkLayerView: NSView {
             let backgroundLayer = CALayer()
             backgroundLayer.backgroundColor = NSColor.secondarySystemFill.cgColor
             backgroundLayer.frame = self.bounds.insetBy(dx: 2, dy: 2)
-            backgroundLayer.frame = NSRect(origin: backgroundLayer.frame.origin, size: .init(width: backgroundLayer.frame.width - 6, height: backgroundLayer.frame.height))
+            backgroundLayer.frame = NSRect(origin: backgroundLayer.frame.origin,
+                                           size: .init(width: backgroundLayer.frame.width - 6, height: backgroundLayer.frame.height))
             backgroundLayer.cornerRadius = 6
             self.layer?.addSublayer(backgroundLayer)
         }
@@ -51,7 +68,8 @@ class NetworkLayerView: NSView {
         let chevron = NSImage(systemSymbolName: "chevron.right", accessibilityDescription: nil)!
         chevronView = NSImageView(image: chevron)
         selectionOverlayView = NSView(frame: bounds.insetBy(dx: 4, dy: 4))
-        selectionOverlayView.setFrameSize(NSSize(width: selectionOverlayView.bounds.width - 6, height: selectionOverlayView.bounds.height))
+        selectionOverlayView.setFrameSize(NSSize(width: selectionOverlayView.bounds.width - 6,
+                                                 height: selectionOverlayView.bounds.height))
         selectionOverlayView.wantsLayer = true
         if let selectionLayer = selectionOverlayView.layer {
             selectionLayer.isOpaque = false
@@ -177,7 +195,8 @@ class NetworkOverviewView: NSView {
 
         deferredSubviews.forEach { layerView in
             if layerView.isSelectable {
-                let clickGesture = NSClickGestureRecognizer(target: self, action: #selector(layerViewWasClicked(_:)))
+                let clickGesture = NSClickGestureRecognizer(target: self,
+                                                             action: #selector(layerViewWasClicked(_:)))
                 layerView.addGestureRecognizer(clickGesture)
             }
             self.addSubview(layerView)
