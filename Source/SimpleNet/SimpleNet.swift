@@ -189,3 +189,9 @@ extension SimpleNet {
         }
     }
 }
+
+extension SimpleNet {
+    public func modelArchive(from checkpoint: TensorArchive) throws -> TensorArchive {
+        try checkpoint.selecting(parameterDescriptors)
+    }
+}

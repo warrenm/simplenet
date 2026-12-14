@@ -113,17 +113,24 @@ public class ModelRunner {
         self.graph = graph
     }
 
+    private func targetTensors(for target: InferenceTarget) -> [MPSGraphTensor] {
+        switch target {
+        case .probabilities:
+            return [probabilities]
+
+        case .probabilitiesAndActivation(let index):
+            return [probabilities, activationTargets[index]]
+        }
+    }
+
     public func inferDigitProbabilities(_ query: InferenceQuery) -> InferenceResult {
         let images = query.input
         precondition(images.shape == input.shape, "Inference batches must match the model runner's input shape")
 
-        let exampleCount = images.shape[0].intValue
-        var targets = [probabilities]
-        if let activationLayerIndex = query.activationLayerIndex {
-            targets.append(activationTargets[activationLayerIndex])
-        }
+        let inferenceTarget: InferenceTarget = query.activationLayerIndex.map { .probabilitiesAndActivation($0) } ?? .probabilities
+        let targets = targetTensors(for: inferenceTarget)
 
-        let executable = executable(query: query, targets: targets)
+        let executable = executable(for: inferenceTarget)
         let execDescriptor = MPSGraphExecutableExecutionDescriptor()
         execDescriptor.waitUntilCompleted = true
         let outputs = executable.run(with: commandQueue, inputs: [images], results: nil, executionDescriptor: execDescriptor)
@@ -131,6 +138,7 @@ public class ModelRunner {
         // Executable outputs are an array; convert them to a dictionary so we can look up tensor data by name
         let results = Dictionary(uniqueKeysWithValues: zip(executable.targetTensors!, outputs))
 
+        let exampleCount = images.shape[0].intValue
         let values = readResult(probabilities, from: results, name: "probabilities", expectedShape: [exampleCount, net.classCount])
         let probabilities = (0..<exampleCount).map { example in
             let startIndex = example * net.classCount
@@ -147,20 +155,47 @@ public class ModelRunner {
         return .init(probabilities: probabilities, activations: activations)
     }
 
-    private func executable(query: InferenceQuery, targets: [MPSGraphTensor]) -> MPSGraphExecutable {
-        let key = query.activationLayerIndex.map(InferenceTarget.probabilitiesAndActivation) ?? .probabilities
-        if let exe = executables[key] { return exe }
+    private func executable(for target: InferenceTarget) -> MPSGraphExecutable {
+        if let exe = executables[target] { return exe }
 
         let descriptor = MPSGraphCompilationDescriptor()
         descriptor.optimizationLevel = configuration.optimizationLevel
 
         let inputType = MPSGraphShapedType(shape: input.shape, dataType: input.dataType)
 
-        let exe = graph.compile(with: device, feeds: [input : inputType],
-                                targetTensors: targets, targetOperations: nil,
+        let exe = graph.compile(with: device,
+                                feeds: [input : inputType],
+                                targetTensors: targetTensors(for: target),
+                                targetOperations: nil,
                                 compilationDescriptor: descriptor)
 
-        executables[key] = exe
+        executables[target] = exe
         return exe
+    }
+}
+
+extension ModelRunner {
+    public enum PackageError: Error {
+        case invalidPackageExtension
+        case destinationExists(URL)
+        case serializationFailed(URL)
+    }
+
+    public func exportPackage(to url: URL) throws {
+        guard url.pathExtension == "mpsgraphpackage" else {
+            throw PackageError.invalidPackageExtension
+        }
+        let fileManager = FileManager.default
+        guard !fileManager.fileExists(atPath: url.path) else {
+            throw PackageError.destinationExists(url)
+        }
+        try fileManager.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let executable = executable(for: .probabilities)
+        let descriptor = MPSGraphExecutableSerializationDescriptor()
+        descriptor.append = false
+        executable.serialize(package: url, descriptor: descriptor)
+        guard fileManager.fileExists(atPath: url.path) else {
+            throw PackageError.serializationFailed(url)
+        }
     }
 }

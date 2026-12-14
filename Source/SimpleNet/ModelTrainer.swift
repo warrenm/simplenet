@@ -18,9 +18,7 @@ import Foundation
 import MetalPerformanceShadersGraph
 
 public enum CheckpointError : Error {
-    case variableNameMismatch
     case duplicateOrReservedName(String)
-    case tensorMismatch(_ variableName: String)
     case unsupportedType(String)
     case missingResult(String)
 }

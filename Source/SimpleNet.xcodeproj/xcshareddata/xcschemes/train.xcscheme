@@ -56,10 +56,6 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
-            argument = "--checkpoint /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models/simplenet-slim-mnist-fp32-checkpoint.safetensors"
-            isEnabled = "YES">
-         </CommandLineArgument>
-         <CommandLineArgument
             argument = "--training-labels /Users/warrenm/Projects/MPSGraph-MNIST/Data/train-labels.idx"
             isEnabled = "YES">
          </CommandLineArgument>
@@ -72,6 +68,14 @@
             isEnabled = "YES">
          </CommandLineArgument>
          <CommandLineArgument
+            argument = "--checkpoint-dir /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "--checkpoint /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models/simplenet-slim-mnist-fp32-checkpoint.safetensors"
+            isEnabled = "YES">
+         </CommandLineArgument>
+         <CommandLineArgument
             argument = "--step-count 234000"
             isEnabled = "YES">
          </CommandLineArgument>
@@ -81,6 +85,14 @@
          </CommandLineArgument>
          <CommandLineArgument
             argument = "--output /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models/simplenet-slim-mnist-incomplete.safetensors"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "--export-package /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models/simplenet-slim-mnist-fp32-checkpoint.safetensors"
+            isEnabled = "NO">
+         </CommandLineArgument>
+         <CommandLineArgument
+            argument = "--output /Users/warrenm/Projects/MPSGraph-MNIST/Source/SimpleNetDemo/Models/simplenet-slim-mnist-incomplete.mpsgraphpackage"
             isEnabled = "NO">
          </CommandLineArgument>
       </CommandLineArguments>

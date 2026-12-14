@@ -33,9 +33,13 @@ Training Options
   --test-labels     The training label set, in IDX format (e.g. t10k-labels.idx1-ubyte)
   --checkpoint-dir  The directory into which checkpoints are automatically saved (defaults to ./)
 
-Export Options
+Model Export Options
   --export-model    The path to the trained model to export, in safetensors format
   --output          The path to which the model should be exported, in safetensors format
+
+MPS Graph Export Options
+  --export-package  The path to the trained model (or checkpoint) to export, in safetensors format
+  --output          The path to which the MPSGraph package should be exported, in mpsgraphpackage format
 
 Checkpoint files, which are automatically created every 100 epochs, contain both 
 trained parameters and their corresponding history tensors, which can be used to 
@@ -50,6 +54,7 @@ here: https://github.com/safetensors/safetensors#format
 enum Command {
     case train(_ params: RunParameters)
     case exportModel(input: URL, output: URL)
+    case exportPackage(input: URL, output: URL)
     case error(_ message: String)
     case help
 }
@@ -62,7 +67,9 @@ do {
     case .train(params: let params):
         try Driver().run(params)
     case .exportModel(input: let input, output: let output):
-        try Driver().export(input: input, output: output)
+        try Driver().exportModel(input: input, output: output)
+    case .exportPackage(input: let input, output: let output):
+        try Driver().exportPackage(input: input, output: output)
     case .error(let message):
         print(message)
         exit(-1)
@@ -107,6 +114,27 @@ func parseArguments(_ args: [String]) -> Command {
             }
         } else {
             return .error("Expected file path after --export-model")
+        }
+    }
+
+    if let _ = args.firstIndex(where: { $0 == "--export-package" }) {
+        if let exportModelPath = (value(for: "--export-package") as? NSString)?.expandingTildeInPath {
+            let exportModelURL = URL(filePath: exportModelPath, directoryHint: .notDirectory)
+            guard FileManager.default.fileExists(atPath: exportModelPath) else {
+                return .error("Trained model file does not exist at provided path \(exportModelPath)")
+            }
+            if let _ = args.firstIndex(where: { $0 == "--output" }) {
+                if let targetPackagePath = (value(for: "--output") as? NSString)?.expandingTildeInPath {
+                    let targetPackageURL = URL(filePath: targetPackagePath, directoryHint: .notDirectory)
+                    return .exportPackage(input: exportModelURL, output: targetPackageURL)
+                } else {
+                    return .error("Expected file path after --output")
+                }
+            } else {
+                return .error("Package export requires parameter --output {path}")
+            }
+        } else {
+            return .error("Expected file path after --export-package")
         }
     }
 

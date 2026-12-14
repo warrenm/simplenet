@@ -17,7 +17,7 @@
 import Foundation
 import MetalPerformanceShaders
 
-public enum TensorError: Swift.Error {
+public enum TensorError: Error {
     case unsupportedConversion
 }
 
@@ -76,5 +76,24 @@ public struct TensorArchive {
     public init(tensors: [String : TensorData], metadata: [String : String]) {
         self.tensors = tensors
         self.metadata = metadata
+    }
+}
+
+extension TensorArchive {
+    func selecting(_ specifications: [ParameterDescriptor]) throws -> TensorArchive {
+        var selected: [String: TensorData] = [:]
+        for spec in specifications {
+            guard let tensor = tensors[spec.name] else {
+                throw ArchiveError.missingTensor(spec.name)
+            }
+            guard tensor.shape == spec.shape else {
+                throw ArchiveError.shapeMismatch(spec.name)
+            }
+            guard tensor.dataType == spec.dataType else {
+                throw ArchiveError.typeMismatch(spec.name)
+            }
+            selected[spec.name] = tensor
+        }
+        return TensorArchive(tensors: selected, metadata: metadata)
     }
 }

@@ -139,7 +139,7 @@ class Driver {
         }
     }
 
-    func export(input: URL, output: URL) throws {
+    func exportModel(input: URL, output: URL) throws {
         let net = SimpleNet()
         let networkModel = try Safetensors.read(from: input)
 
@@ -155,30 +155,15 @@ class Driver {
 
         let modelArchive = try net.modelArchive(from: networkModel)
         try Safetensors.write(modelArchive, to: output)
+        print("Exported inference model to \(output.path)")
     }
-}
 
-extension TensorArchive {
-    func selecting(_ specifications: [ParameterDescriptor]) throws -> TensorArchive {
-        var selected: [String: TensorData] = [:]
-        for spec in specifications {
-            guard let tensor = tensors[spec.name] else {
-                throw ArchiveError.missingTensor(spec.name)
-            }
-            guard tensor.shape == spec.shape else {
-                throw ArchiveError.shapeMismatch(spec.name)
-            }
-            guard tensor.dataType == spec.dataType else {
-                throw ArchiveError.typeMismatch(spec.name)
-            }
-            selected[spec.name] = tensor
-        }
-        return TensorArchive(tensors: selected, metadata: metadata)
-    }
-}
-
-extension SimpleNet {
-    public func modelArchive(from checkpoint: TensorArchive) throws -> TensorArchive {
-        try checkpoint.selecting(parameterDescriptors)
+    func exportPackage(input: URL, output: URL) throws {
+        let metalDevice = MTLCreateSystemDefaultDevice()!
+        let device = MPSGraphDevice(mtlDevice: metalDevice)
+        let configuration = InferenceConfiguration(precision: .float16, foldBatchNormalization: true, optimizationLevel: .level1)
+        let runner = try ModelRunner(device: device, configuration: configuration, inputShape: [1, 1, 28, 28], modelURL: input)
+        try runner.exportPackage(to: output)
+        print("Exported FP16 inference graph to \(output.path)")
     }
 }
