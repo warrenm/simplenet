@@ -17,6 +17,12 @@
 import Foundation
 import MetalPerformanceShadersGraph
 
+public enum SnapshotError: Error {
+    case duplicateOrReservedName(String)
+    case unsupportedType(String)
+    case missingResult(String)
+}
+
 public struct TrainingState {
     public let parameters: GraphParameters
     public let optimizableParameters: [OptimizableParameter]
@@ -69,10 +75,10 @@ extension TrainingState {
         var usedNames = Set<String>()
         for variable in variables {
             guard usedNames.insert(variable.name).inserted else {
-                throw CheckpointError.duplicateOrReservedName(variable.name)
+                throw SnapshotError.duplicateOrReservedName(variable.name)
             }
             guard variable.tensor.dataType == .float32 else {
-                throw CheckpointError.unsupportedType(variable.name)
+                throw SnapshotError.unsupportedType(variable.name)
             }
         }
 
@@ -89,7 +95,7 @@ extension TrainingState {
 
         let tensors = try variables.map { variable in
             guard let result = results[variable.tensor] else {
-                throw CheckpointError.missingResult(variable.name)
+                throw SnapshotError.missingResult(variable.name)
             }
 
             let shape = result.shape.map(\.intValue)

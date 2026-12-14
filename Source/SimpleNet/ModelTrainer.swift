@@ -17,12 +17,6 @@
 import Foundation
 import MetalPerformanceShadersGraph
 
-public enum CheckpointError : Error {
-    case duplicateOrReservedName(String)
-    case unsupportedType(String)
-    case missingResult(String)
-}
-
 public struct NesterovUpdatable {
     public let parameter: TrainableParameter
     public let history: NamedVariable

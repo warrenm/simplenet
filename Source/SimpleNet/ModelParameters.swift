@@ -136,7 +136,7 @@ extension SimpleNetParameters {
 
 extension SimpleNetParameters where T == TensorData {
     public func foldingBatchNormalization(epsilon: Float = BatchNormalization.epsilon) throws -> Self {
-        return try .init(convolutions: convolutions.map { try $0.foldingBatchNormalization(epsilon: epsilon)},
+        return try .init(convolutions: convolutions.map { try $0.foldingBatchNormalization(epsilon: epsilon) },
                          classifier: classifier)
     }
 }
