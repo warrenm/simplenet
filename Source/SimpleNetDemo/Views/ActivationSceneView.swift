@@ -19,7 +19,7 @@ import SceneKit
 import SimpleNet
 
 class ActivationSceneView : SCNView {
-    var data: PackedFloatTensor? {
+    var data: TensorData? {
         didSet {
             buildScene()
         }
@@ -152,13 +152,14 @@ class ActivationSceneView : SCNView {
 
         guard let data else { return }
 
-        let columns = data.shape[2], rows = data.shape[1], slices = data.shape[3]
-        let minValue = data.values.min()!
-        let maxValue = data.values.max()!
+        let slices = data.shape[1], rows = data.shape[2], columns = data.shape[3]
+        let tensorValues = try! data.floatValues()
+        let minValue = tensorValues.min()!
+        let maxValue = tensorValues.max()!
         for slice in 0..<slices {
             let valuesPerImage = columns * rows
             let activationsForSlice = (0..<valuesPerImage).map { pixel in
-                data.values[pixel * slices + slice]
+                tensorValues[valuesPerImage * slice + pixel]
             }
             let image = ValueGridRenderer.makeGridImage(values: Array(activationsForSlice),
                                                         valueRange: minValue...maxValue,

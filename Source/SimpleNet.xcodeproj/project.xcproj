@@ -57,12 +57,15 @@
       "kind": "group",
       "path": "SimpleNet",
       "children": [
-        { "path": "ConvolutionLayer.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
-        { "path": "IDXLoader.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
         { "path": "ModelRunner.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
         { "path": "ModelTrainer.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
-        { "path": "Safetensors.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
         { "path": "SimpleNet.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "ConvolutionLayer.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "TrainingState.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "ModelParameters.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "TensorData.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "Safetensors.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
+        { "path": "IDXLoader.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
         { "path": "Utilities.swift", "target-membership": [ "SimpleNet/compile-sources" ] },
       ],
     }, {

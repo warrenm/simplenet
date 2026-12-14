@@ -19,11 +19,6 @@ import Metal
 import MetalPerformanceShadersGraph
 import SimpleNet
 
-enum ExportError: Error {
-    case missingVariable(_ name: String)
-    case shapeMismatch
-}
-
 struct RunParameters {
     var trainingImageSetURL: URL
     var trainingLabelSetURL: URL
@@ -63,12 +58,14 @@ class Driver {
         let testLabelLoader = try IDXLoader(url: params.testLabelSetURL)
 
         let trainer = try ModelTrainer(device: mpsDevice,
-                                       inputShape: [batchSize, imageHeight, imageWidth, inputChannels],
+                                       inputShape: [batchSize, inputChannels, imageHeight, imageWidth],
                                        checkpointURL: params.restoreCheckpointURL)
         let bytesPerImage = imageHeight * imageWidth * inputChannels
 
-        let imageBuffer = device.makeBuffer(length: MemoryLayout<Float>.stride * batchSize * imageWidth * imageHeight)!
-        let inputShape = [batchSize, imageHeight, imageWidth, inputChannels].map { NSNumber(value: $0) }
+        let imageBuffer = device.makeBuffer(length: MemoryLayout<Float>.stride * batchSize * inputChannels * imageWidth * imageHeight)!
+        // Note that we use NCHW tensor dimension order everywhere: this is the point where
+        // we move from the tacit N×1×H×W of the IDX single-channel image format to explicit NCHW
+        let inputShape = [batchSize, inputChannels, imageHeight, imageWidth].map { NSNumber(value: $0) }
         let imageTensor = MPSGraphTensorData(imageBuffer, shape: inputShape, dataType: .float32)
 
         let labelBuffer = device.makeBuffer(length: MemoryLayout<Int32>.stride * batchSize)!
@@ -135,9 +132,7 @@ class Driver {
 
                 let checkpointURL = params.checkpointDirectory.appending(component: checkpointFileName)
                 let checkpointMeta = [
-                    "checkpointVersion": "1",
                     "model": modelName,
-                    "stepCount": String(trainer.stepCount)
                 ]
                 try trainer.saveTrainingCheckpoint(to: checkpointURL, metadata: checkpointMeta)
             }
@@ -145,28 +140,45 @@ class Driver {
     }
 
     func export(input: URL, output: URL) throws {
-        let mtlDevice = MTLCreateSystemDefaultDevice()!
-        let commandQueue = mtlDevice.makeCommandQueue()!
-        let graph = MPSGraph()
-        let net = SimpleNet(graph: graph)
-        let sourceModel = try Safetensors(graph: graph, commandQueue: commandQueue).read(url: input)
-        let sourceVariables = sourceModel.0
-        let sourceMeta = sourceModel.1
-        var preservedVariables = [NamedVariable]()
-        for variable in net.checkpointVariables {
-            guard let sourceVariable = sourceVariables.first(where: { $0.name == variable.name }) else {
-                throw ExportError.missingVariable(variable.name)
+        let net = SimpleNet()
+        let networkModel = try Safetensors.read(from: input)
+
+        // We don't support upgrading across model versions during export, so validate version in depth
+        let requiredVersion = TensorArchive.versionNumber
+        if let versionString = networkModel.metadata["modelVersion"], let archiveVersion = Int(versionString) {
+            guard archiveVersion == requiredVersion else {
+                throw ArchiveError.unsupportedVersion(expected: requiredVersion, got: archiveVersion)
             }
-            guard sourceVariable.tensor.shape == variable.tensor.shape else {
-                throw ExportError.shapeMismatch
-            }
-            preservedVariables.append(sourceVariable)
+        } else {
+            throw ArchiveError.unsupportedVersion(expected: requiredVersion, got: nil)
         }
-        let destMeta: [String : String] = [
-            "modelVersion" : "1",
-            "stepCount" : sourceMeta["stepCount"] ?? "unknown",
-            "model" : sourceMeta["model"] ?? "unknown",
-        ]
-        try Safetensors(graph: graph, commandQueue: commandQueue).save(preservedVariables, to: output, metadata: destMeta)
+
+        let modelArchive = try net.modelArchive(from: networkModel)
+        try Safetensors.write(modelArchive, to: output)
+    }
+}
+
+extension TensorArchive {
+    func selecting(_ specifications: [ParameterDescriptor]) throws -> TensorArchive {
+        var selected: [String: TensorData] = [:]
+        for spec in specifications {
+            guard let tensor = tensors[spec.name] else {
+                throw ArchiveError.missingTensor(spec.name)
+            }
+            guard tensor.shape == spec.shape else {
+                throw ArchiveError.shapeMismatch(spec.name)
+            }
+            guard tensor.dataType == spec.dataType else {
+                throw ArchiveError.typeMismatch(spec.name)
+            }
+            selected[spec.name] = tensor
+        }
+        return TensorArchive(tensors: selected, metadata: metadata)
+    }
+}
+
+extension SimpleNet {
+    public func modelArchive(from checkpoint: TensorArchive) throws -> TensorArchive {
+        try checkpoint.selecting(parameterDescriptors)
     }
 }

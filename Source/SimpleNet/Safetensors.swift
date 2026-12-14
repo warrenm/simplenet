@@ -15,10 +15,9 @@
 */
 
 import Foundation
-import Metal
-import MetalPerformanceShadersGraph
+import MetalPerformanceShaders
 
-public final class Safetensors {
+public enum Safetensors {
     public enum ReadError: Error {
         case invalidFormat
         case unsupportedDataType(String)
@@ -27,7 +26,6 @@ public final class Safetensors {
     public enum WriteError: Error {
         case duplicateOrReservedName(String)
         case unsupportedType(String)
-        case missingResult(String)
     }
 
     enum CodingKey {
@@ -37,19 +35,16 @@ public final class Safetensors {
         static let dataOffsets = "data_offsets"
     }
 
-    private let graph: MPSGraph
-    private let commandQueue: MTLCommandQueue
-
-    public init(graph: MPSGraph, commandQueue: MTLCommandQueue) {
-        self.graph = graph
-        self.commandQueue = commandQueue
-    }
-
-    public func read(url: URL) throws -> ([NamedVariable], [String: String]) {
+    public static func read(from url: URL) throws -> TensorArchive {
         let fileData = try Data(contentsOf: url)
+        guard fileData.count >= 8 else {
+            throw ReadError.invalidFormat
+        }
 
         let headerSize = fileData.bytes.load(fromByteOffset: 0, as: UInt64.self)
-        precondition(headerSize < fileData.count)
+        guard headerSize <= UInt64(fileData.count - 8) else {
+            throw ReadError.invalidFormat
+        }
 
         let headerEnd = Int(headerSize) + 8
         let jsonHeader = fileData.subdata(in: 8..<headerEnd)
@@ -57,7 +52,7 @@ public final class Safetensors {
             throw ReadError.invalidFormat
         }
 
-        let meta = header[CodingKey.metadata] as? [String : String]
+        let meta = header[CodingKey.metadata] as? [String : String] ?? [:]
 
         let variableKeys = header.keys.filter({ $0 != CodingKey.metadata }).sorted()
 
@@ -68,85 +63,61 @@ public final class Safetensors {
             guard let dType = variableDesc[CodingKey.dType] as? String else {
                 throw ReadError.invalidFormat
             }
-            guard let dataType = dataType(from: dType) else {
+            guard let dataType = Self.dataType(from: dType) else {
                 throw ReadError.unsupportedDataType(dType)
             }
             guard let shapeArray = variableDesc[CodingKey.shape] as? [Int] else {
                 throw ReadError.invalidFormat
             }
-            let shape = shapeArray.shape
+            let shape = TensorShape(shapeArray.shape)
             guard let offsets = variableDesc[CodingKey.dataOffsets] as? [Int], offsets.count == 2 else {
                 throw ReadError.invalidFormat
             }
             let begin = offsets[0]
             let end = offsets[1]
 
-            let tensorData = fileData.subdata(in: (headerEnd + begin)..<(headerEnd + end))
-            let tensor = graph.variable(with: tensorData, shape: shape, dataType: dataType, name: key)
+            guard begin >= 0, end >= begin, end <= fileData.count - headerEnd else {
+                throw ReadError.invalidFormat
+            }
 
-            return NamedVariable(name: key, tensor: tensor)
+            let data = fileData.subdata(in: (headerEnd + begin)..<(headerEnd + end))
+
+            return TensorData(shape: shape, dataType: dataType, data: data)
         }
 
-        return (variables, meta ?? [:])
+        return TensorArchive(tensors: Dictionary(uniqueKeysWithValues: zip(variableKeys, variables)), metadata: meta)
     }
 
-    public func save(_ variables: [NamedVariable], to url: URL, metadata: [String: String] = [:]) throws {
-        let variables = variables.sorted { $0.name < $1.name }
-        var names: Set<String> = [CodingKey.metadata]
+    public static func write(_ archive: TensorArchive, to url: URL) throws {
+        let tensorNames = [String](archive.tensors.keys).sorted()
+        var usedNames: Set<String> = [CodingKey.metadata]
 
-        for variable in variables {
-            guard names.insert(variable.name).inserted else {
-                throw WriteError.duplicateOrReservedName(variable.name)
+        // Pre-flight uniqueness and valid data type check
+        for (tensorName, tensor) in archive.tensors {
+            guard usedNames.insert(tensorName).inserted else {
+                throw WriteError.duplicateOrReservedName(tensorName)
             }
-            guard variable.tensor.dataType == .float32 else {
-                throw WriteError.unsupportedType(variable.name)
+            guard tensor.dataType == .float32 else {
+                throw WriteError.unsupportedType(tensorName)
             }
         }
 
-        let results: [MPSGraphTensor: MPSGraphTensorData]
-        if variables.isEmpty {
-            results = [:]
-        } else {
-            results = graph.run(with: commandQueue,
-                                feeds: [:],
-                                targetTensors: variables.map(\.tensor),
-                                targetOperations: nil
-            )
-        }
-
-        var header: [String: Any] = [CodingKey.metadata : metadata]
+        // Build the header and payload in tandem so we have correct byte offsets
+        var header: [String: Any] = [CodingKey.metadata : archive.metadata]
         var payload = Data()
-
-        for variable in variables {
-            guard let result = results[variable.tensor] else {
-                throw WriteError.missingResult(variable.name)
-            }
-
-            let shape = result.shape.map(\.intValue)
-            var values = [Float](repeating: 0, count: shape.reduce(1, *))
-
-            if !values.isEmpty {
-                values.withUnsafeMutableBufferPointer {
-                    result.mpsndarray().readBytes($0.baseAddress!, strideBytes: nil)
-                }
-            }
-
+        for tensorName in tensorNames {
+            let tensor = archive.tensors[tensorName]!
             let start = payload.count
-
-            values.withUnsafeBytes {
-                payload.append(contentsOf: $0)
-            }
-
-            header[variable.name] = [
+            payload.append(contentsOf: tensor.data)
+            header[tensorName] = [
                 CodingKey.dType : "F32",
-                CodingKey.shape : shape,
+                CodingKey.shape : tensor.shape.numbers,
                 CodingKey.dataOffsets : [start, payload.count]
             ]
         }
-
         var headerData = try JSONSerialization.data(withJSONObject: header, options: [.sortedKeys])
 
-        // Pad the header with spaces to an eight-byte boundary.
+        // Pad the header with spaces to an eight-byte boundary
         let padding = (8 - headerData.count % 8) % 8
         headerData.append(Data(repeating: 0x20, count: padding))
 
@@ -158,7 +129,7 @@ public final class Safetensors {
         try file.write(to: url, options: .atomic)
     }
 
-    private func dataType(from string: String) -> MPSDataType? {
+    private static func dataType(from string: String) -> MPSDataType? {
         switch string {
         case "BOOL"    :  return .bool
         case "U8"      :  return .uInt8

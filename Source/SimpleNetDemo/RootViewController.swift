@@ -28,7 +28,7 @@ class RootViewController: NSViewController, DigitCanvasViewDelegate, NetworkOver
     var runner: ModelRunner!
 
     private var inputValues = [Float](repeating: 0.0, count: 784)
-    private let inputShape: TensorShape = [1, 28, 28, 1]
+    private let inputShape: TensorShape = [1, 1, 28, 28]
     private var selectedLayerIndex: Int?
 
     private var alert: NSAlert?
@@ -49,9 +49,10 @@ class RootViewController: NSViewController, DigitCanvasViewDelegate, NetworkOver
             guard let modelURL = Bundle.main.url(forResource: "simplenet-slim-mnist", withExtension: "safetensors") else {
                 throw RuntimeError.fileNotFound
             }
-            self.runner = try ModelRunner(device: mpsDevice, inputShape: inputShape, modelURL: modelURL)
+            self.runner = try ModelRunner(device: mpsDevice, configuration: .init(), inputShape: inputShape, modelURL: modelURL)
         } catch {
             self.alert = NSAlert(error: error)
+            return
         }
 
         let verticalStack = NSStackView(frame: self.view.bounds)
@@ -66,9 +67,9 @@ class RootViewController: NSViewController, DigitCanvasViewDelegate, NetworkOver
                                                            toItem: nil, attribute: .notAnAttribute, multiplier: 0.0, constant: 140.0))
 
         let inputLayer = NetworkLayerDescriptor(name: "Input", shape: inputShape, selectable: false)
-        let networkLayers = [inputLayer] + runner.net.layers.map { layer in
+        let networkLayers = [inputLayer] + runner.layers.map { layer in
             NetworkLayerDescriptor(name: layer.name,
-                                   shape: TensorShape(layer.activation.shape!),
+                                   shape: layer.activationShape,
                                    selectable: true)
         }
         networkView = NetworkOverviewView(layers: networkLayers)

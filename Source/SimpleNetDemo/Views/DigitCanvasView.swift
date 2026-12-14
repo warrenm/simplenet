@@ -65,9 +65,9 @@ class DigitCanvasView: NSView {
     }
 
     func loadExample(values: [UInt8], shape: TensorShape) {
-        precondition(shape == [1, 28, 28, 1])
+        precondition(shape == [1, 1, 28, 28])
 
-        let inputWidth = shape[1], inputHeight = shape[2]
+        let inputWidth = shape[2], inputHeight = shape[3]
         let colorSpace = NSColorSpace.deviceGray.cgColorSpace!
         let imageData = UnsafeMutableRawPointer.allocate(byteCount: inputWidth * inputHeight, alignment: 4)
         values.withUnsafeBytes {

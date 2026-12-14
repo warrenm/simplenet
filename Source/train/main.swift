@@ -75,26 +75,35 @@ do {
     exit(-1)
 }
 
+func value(for option: String) -> String? {
+    guard let index = args.firstIndex(of: option),
+          args.indices.contains(index + 1) else {
+        return nil
+    }
+
+    return args[index + 1]
+}
+
 func parseArguments(_ args: [String]) -> Command {
     if let _ = args.firstIndex(of: "-h") ?? args.firstIndex(of: "--help") {
         return .help
     }
 
-    if let exportModelArg = args.firstIndex(where: { $0 == "--export-model" }) {
-        if args.count > exportModelArg {
-            let exportModelPath = (args[exportModelArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(where: { $0 == "--export-model" }) {
+        if let exportModelPath = (value(for: "--export-model") as? NSString)?.expandingTildeInPath {
             let exportModelURL = URL(filePath: exportModelPath, directoryHint: .notDirectory)
             guard FileManager.default.fileExists(atPath: exportModelPath) else {
                 return .error("Trained model file does not exist at provided path \(exportModelPath)")
             }
-            if let targetModelArg = args.firstIndex(where: { $0 == "--output" }) {
-                if args.count > targetModelArg {
-                    let targetModelPath = args[targetModelArg + 1]
+            if let _ = args.firstIndex(where: { $0 == "--output" }) {
+                if let targetModelPath = (value(for: "--output") as? NSString)?.expandingTildeInPath {
                     let targetModelURL = URL(filePath: targetModelPath, directoryHint: .notDirectory)
                     return .exportModel(input: exportModelURL, output: targetModelURL)
                 } else {
                     return .error("Expected file path after --output")
                 }
+            } else {
+                return .error("Model export requires parameter --output {path}")
             }
         } else {
             return .error("Expected file path after --export-model")
@@ -102,9 +111,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var restoreCheckpointURL: URL?
-    if let checkpointArg = args.firstIndex(of: "--checkpoint") {
-        if args.count > checkpointArg {
-            let checkpointPath = (args[checkpointArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--checkpoint") {
+        if let checkpointPath = (value(for: "--checkpoint") as? NSString)?.expandingTildeInPath {
             guard FileManager.default.fileExists(atPath: checkpointPath) else {
                 return .error("Checkpoint file does not exist at provided path \(checkpointPath)")
             }
@@ -115,10 +123,10 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var stepCount = 600
-    if let stepCountArg = args.firstIndex(of: "--step-count") {
-        if args.count > stepCountArg {
-            guard let stepCountInt = Int(args[stepCountArg + 1]) else {
-                return .error("Could not parse provided step count \"\(args[stepCountArg + 1])\"")
+    if let _ = args.firstIndex(of: "--step-count") {
+        if let stepCountString = value(for: "--step-count") {
+            guard let stepCountInt = Int(stepCountString) else {
+                return .error("Could not parse provided step count \"\(stepCountString)\"")
             }
             stepCount = stepCountInt
         } else {
@@ -127,9 +135,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var trainingImageSetURL: URL?
-    if let trainingImagesArg = args.firstIndex(of: "--training-images") {
-        if args.count > trainingImagesArg {
-            let path = (args[trainingImagesArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--training-images") {
+        if let path = (value(for: "--training-images") as? NSString)?.expandingTildeInPath {
             guard FileManager.default.fileExists(atPath: path) else {
                 return .error("File does not exist at provided path \(path)")
             }
@@ -140,9 +147,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var trainingLabelSetURL: URL?
-    if let trainingLabelsArg = args.firstIndex(of: "--training-labels") {
-        if args.count > trainingLabelsArg {
-            let path = (args[trainingLabelsArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--training-labels") {
+        if let path = (value(for: "--training-labels") as? NSString)?.expandingTildeInPath {
             guard FileManager.default.fileExists(atPath: path) else {
                 return .error("File does not exist at provided path \(path)")
             }
@@ -153,9 +159,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var testImageSetURL: URL?
-    if let testImagesArg = args.firstIndex(of: "--test-images") {
-        if args.count > testImagesArg {
-            let path = (args[testImagesArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--test-images") {
+        if let path = (value(for: "--test-images") as? NSString)?.expandingTildeInPath {
             guard FileManager.default.fileExists(atPath: path) else {
                 return .error("File does not exist at provided path \(path)")
             }
@@ -166,9 +171,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var testLabelSetURL: URL?
-    if let testLabelsArg = args.firstIndex(of: "--test-labels") {
-        if args.count > testLabelsArg {
-            let path = (args[testLabelsArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--test-labels") {
+        if let path = (value(for: "--test-labels") as? NSString)?.expandingTildeInPath {
             guard FileManager.default.fileExists(atPath: path) else {
                 return .error("File does not exist at provided path \(path)")
             }
@@ -179,9 +183,8 @@ func parseArguments(_ args: [String]) -> Command {
     }
 
     var checkpointDirectory = URL(fileURLWithPath: "./")
-    if let checkpointDirArg = args.firstIndex(of: "--checkpoint-dir") {
-        if args.count > checkpointDirArg {
-            let path = (args[checkpointDirArg + 1] as NSString).expandingTildeInPath
+    if let _ = args.firstIndex(of: "--checkpoint-dir") {
+        if let path = (value(for: "--checkpoint-dir") as? NSString)?.expandingTildeInPath {
             var reallyIsDirectory: ObjCBool = true
             let exists = FileManager.default.fileExists(atPath: path, isDirectory: &reallyIsDirectory)
             if !exists {

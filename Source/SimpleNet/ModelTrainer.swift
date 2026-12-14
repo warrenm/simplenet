@@ -14,7 +14,16 @@
   limitations under the License.
 */
 
+import Foundation
 import MetalPerformanceShadersGraph
+
+public enum CheckpointError : Error {
+    case variableNameMismatch
+    case duplicateOrReservedName(String)
+    case tensorMismatch(_ variableName: String)
+    case unsupportedType(String)
+    case missingResult(String)
+}
 
 public struct NesterovUpdatable {
     public let parameter: TrainableParameter
@@ -24,44 +33,37 @@ public struct NesterovUpdatable {
     public let nextHistory: MPSGraphTensor
 
     public init(graph: MPSGraph,
-         parameter trainableParameter: TrainableParameter,
+         optimizable: OptimizableParameter,
          gradient: MPSGraphTensor,
          learningRate baseLearningRate: MPSGraphTensor,
          momentum: Double = 0.9,
          weightDecay baseWeightDecay: Double = 0.005)
     {
+        self.parameter = optimizable.parameter
+        self.history = optimizable.history
+
+        let parameterTensor = self.parameter.variable.tensor
         let momentumTensor = graph.constant(momentum, dataType: .float32)
         let momentumPlusOne = graph.constant(momentum + 1, dataType: .float32)
 
-        self.parameter = trainableParameter
-        let parameterTensor = self.parameter.variable.tensor
-
         // localRate = learningRate × learningRateMultiplier
         // localDecay = weightDecay × decayMultiplier
-        let learningRateFactor = graph.constant(trainableParameter.learningRateMultiplier, dataType: .float32)
+        let learningRateFactor = graph.constant(parameter.learningRateMultiplier, dataType: .float32)
         let learningRate = graph.multiplication(learningRateFactor, baseLearningRate, name: nil)
-        let weightDecay = graph.constant(trainableParameter.decayMultiplier * baseWeightDecay, dataType: .float32)
+        let weightDecay = graph.constant(parameter.decayMultiplier * baseWeightDecay, dataType: .float32)
 
         // regularizedGradient = gradient + localDecay × parameter
         let decayed = graph.multiplication(parameterTensor, weightDecay, name: nil)
         let regularizedGradient = graph.addition(gradient, decayed, name: nil)
 
-        let elementCount = parameterTensor.shape!.map { $0.intValue }.reduce(1, *)
-        let historyValues = [Float](repeating: 0.0, count: elementCount)
-        let historyTensor = graph.variable(with: historyValues.data,
-                                           shape: parameterTensor.shape!,
-                                           dataType: .float32,
-                                           name: nil)
-        self.history = .init(name: "\(parameter.variable.name).history", tensor: historyTensor)
-
         // nextHistory = momentum × history + localRate × regularizedG
-        let momentumByHistory = graph.multiplication(momentumTensor, self.history.tensor, name: nil)
+        let momentumByHistory = graph.multiplication(momentumTensor, history.tensor, name: nil)
         let rateByGradient = graph.multiplication(learningRate, regularizedGradient, name: nil)
         nextHistory = graph.addition(momentumByHistory, rateByGradient, name: nil)
 
         // update = (1 + momentum) × nextHistory − momentum × history
         let nextHistoryTerm = graph.multiplication(nextHistory, momentumPlusOne, name: nil)
-        let historyTerm = graph.multiplication(self.history.tensor, momentumTensor, name: nil)
+        let historyTerm = graph.multiplication(history.tensor, momentumTensor, name: nil)
         let update = graph.subtraction(nextHistoryTerm, historyTerm, name: nil)
 
         // nextParameter = parameter − update
@@ -69,7 +71,7 @@ public struct NesterovUpdatable {
     }
 }
 
-public struct VariableUpdate {
+fileprivate struct VariableUpdate {
     let variable: NamedVariable
     let proposedValue: MPSGraphTensor
     let replacement: MPSGraphTensor
@@ -92,128 +94,84 @@ public struct BatchEvaluation {
 }
 
 public class ModelTrainer {
-    public enum CheckpointError : Error {
-        case variableNameMismatch
-        case tensorMismatch(_ variableName: String)
-    }
-
-    private let graph: MPSGraph
     private let commandQueue: MTLCommandQueue
-
+    private let graph: MPSGraph
     private let net: SimpleNet
-    private let features: NetworkOutput
     private let inputPlaceholder: MPSGraphTensor
     private let labelsPlaceholder: MPSGraphTensor
     private let learningRatePlaceholder: MPSGraphTensor
-
+    private let state: TrainingState
+    private let statisticsUpdates: [MPSGraphOperation]
+    private let updates: [VariableUpdate]
     private var currentLearningRate: Double = 0.1
     private let learningRate: MPSGraphTensorData
     private let learningRateBuffer: MTLBuffer
-
-    private let parameters: [NesterovUpdatable]
-    private let updates: [VariableUpdate]
-
     public private(set) var currentLoss: Float = log(10)
     private let loss: MPSGraphTensor
     private let evaluationLogits: MPSGraphTensor
     private let evaluationLoss: MPSGraphTensor
-
     public private(set) var stepCount = 0
 
     public init(device: MPSGraphDevice, inputShape: TensorShape, checkpointURL: URL? = nil) throws {
         let momentum = 0.9
         let weightDecay = 0.005
 
-        let commandQueue = device.metalDevice!.makeCommandQueue()!
-
-        self.learningRateBuffer = device.metalDevice!.makeBuffer(length: MemoryLayout<Float>.size)!
-        self.learningRate = MPSGraphTensorData(learningRateBuffer, shape: [1], dataType: .float32)
-
+        commandQueue = device.metalDevice!.makeCommandQueue()!
         let graph = MPSGraph()
-        let net = SimpleNet(graph: graph)
+        net = SimpleNet()
 
+        learningRateBuffer = device.metalDevice!.makeBuffer(length: MemoryLayout<Float>.size)!
+        learningRate = MPSGraphTensorData(learningRateBuffer, shape: [1], dataType: .float32)
         inputPlaceholder = graph.placeholder(shape: inputShape.numbers, dataType: .float32, name: "images")
         labelsPlaceholder = graph.placeholder(shape: [inputShape[0]].shape, dataType: .int32, name: "labels")
-
         let learningRatePlaceholder = graph.placeholder(shape: [1], dataType: .float32, name: "learningRate")
 
-        features = net.forward(inputPlaceholder, mode: .training)
+        let checkpoint: TensorArchive?
+        let modelParameters: ModelParameters
+        if let checkpointURL {
+            let archive = try Safetensors.read(from: checkpointURL)
+            modelParameters = try net.parameters(from: archive)
+            guard let stepString = archive.metadata["stepCount"], let restoredStep = Int(stepString) else {
+                throw ArchiveError.missingMetadata("stepCount")
+            }
+            self.stepCount = restoredStep
+            print("Restored from step count \(stepCount)")
+            checkpoint = archive
+        } else {
+            modelParameters = net.initialParameters()
+            checkpoint = nil
+        }
 
-        let oneHotLabels = graph.oneHot(withIndicesTensor: labelsPlaceholder, depth: net.classCount, axis: 1, dataType: .float32, name: nil)
-        loss = graph.softMaxCrossEntropy(features.tensor, labels: oneHotLabels, axis: 1, reuctionType: .mean, name: "loss")
-        let gradients = graph.gradients(of: loss, with: net.trainableParameters.map { $0.variable.tensor }, name: "loss.gradients")
+        let state = try TrainingState(net: net, modelParameters: modelParameters, checkpoint: checkpoint, graph: graph)
+        let training = net.forward(inputPlaceholder, parameters: state.parameters, mode: .training, in: graph)
+        statisticsUpdates = training.statisticsUpdates
 
         // Build an inference network for evaluation that shares the learned parameters of the training network
-        let inference = net.forward(inputPlaceholder, mode: .inference)
-        precondition(inference.statisticsUpdates.isEmpty)
-        evaluationLogits = inference.tensor
-        evaluationLoss = graph.softMaxCrossEntropy(inference.tensor, labels: oneHotLabels,
-                                                   axis: 1, reuctionType: .mean, name: "evaluation.loss")
+        let evaluation = net.forward(inputPlaceholder, parameters: state.parameters, mode: .inference, in: graph)
+        precondition(evaluation.statisticsUpdates.isEmpty)
+        evaluationLogits = evaluation.logits
 
-        parameters = net.trainableParameters.map { parameter in
-            let gradient = gradients[parameter.variable.tensor]!
-            return NesterovUpdatable(graph: graph, parameter: parameter, gradient: gradient,
-                                     learningRate: learningRatePlaceholder,
-                                     momentum: momentum, weightDecay: weightDecay)
-        }
+        let oneHotLabels = graph.oneHot(withIndicesTensor: labelsPlaceholder, depth: net.classCount, axis: 1, dataType: .float32, name: nil)
+        loss = graph.softMaxCrossEntropy(training.logits, labels: oneHotLabels, axis: 1, reuctionType: .mean, name: "loss")
+        let gradients = graph.gradients(of: loss, with: state.trainableParameters.map(\.variable.tensor), name: "loss.gradients")
 
-        self.updates = parameters.flatMap { updatable in [
-            VariableUpdate(graph: graph, variable: updatable.parameter.variable, proposedValue: updatable.nextParameter),
-            VariableUpdate(graph: graph, variable: updatable.history, proposedValue: updatable.nextHistory)
-        ]}
+        evaluationLoss = graph.softMaxCrossEntropy(evaluation.logits, labels: oneHotLabels, axis: 1, reuctionType: .mean, name: "evaluation.loss")
 
-        self.commandQueue = commandQueue
         self.graph = graph
-        self.net = net
+        self.state = state
         self.learningRatePlaceholder = learningRatePlaceholder
 
-        if let url = checkpointURL {
-            try restoreFromCheckpoint(from: url)
-            print("Restored from step \(stepCount)")
-        }
-    }
-
-    private func restoreFromCheckpoint(from url: URL) throws {
-        let restoredCheckpoint = try Safetensors(graph: graph, commandQueue: commandQueue).read(url: url)
-        let restoredVariables = restoredCheckpoint.0
-
-        let meta = restoredCheckpoint.1
-        var restoredStepCount = 0
-        if let stepString = meta["stepCount"], let lastCompletedStep = Int(stepString) {
-            restoredStepCount = lastCompletedStep
+        let updatables = state.optimizableParameters.map { entry in
+            let tensor = entry.parameter.variable.tensor
+            let gradient = gradients[tensor]!
+            return NesterovUpdatable(graph: graph, optimizable: entry, gradient: gradient,
+                                     learningRate: learningRatePlaceholder, momentum: momentum, weightDecay: weightDecay)
         }
 
-        let variables = net.checkpointVariables + parameters.map(\.history)
-
-        let expectedVariableNames = Set<String>(variables.map(\.name))
-        let loadedVariableNames = Set<String>(restoredVariables.map(\.name))
-
-        if loadedVariableNames != expectedVariableNames {
-            throw CheckpointError.variableNameMismatch
-        }
-
-        let restoredByName = Dictionary(
-            uniqueKeysWithValues: restoredVariables.map {
-                ($0.name, $0.tensor)
-            }
-        )
-
-        let restoreOperations = try variables.map { variable in
-            guard let source = restoredByName[variable.name] else {
-                throw CheckpointError.variableNameMismatch
-            }
-
-            let destination = variable.tensor
-            guard source.shape == destination.shape, source.dataType == destination.dataType else {
-                throw CheckpointError.tensorMismatch(variable.name)
-            }
-
-            return graph.assign(destination, tensor: source, name: nil)
-        }
-
-        _ = graph.run(with: commandQueue, feeds: [:], targetTensors: [], targetOperations: restoreOperations)
-
-        stepCount = restoredStepCount
+        updates = updatables.flatMap({ updatable in [
+            .init(graph: graph, variable: updatable.parameter.variable, proposedValue: updatable.nextParameter),
+            .init(graph: graph, variable: updatable.history, proposedValue: updatable.nextHistory),
+        ]})
     }
 
     private func learningRate(for step: Int) -> Double {
@@ -248,7 +206,7 @@ public class ModelTrainer {
         let updateResults = graph.run(with: commandQueue,
                                       feeds: trainingFeeds,
                                       targetTensors: [loss] + updateTargets,
-                                      targetOperations: features.statisticsUpdates)
+                                      targetOperations: statisticsUpdates)
 
         currentLoss = readResult(loss, from: updateResults, name: "loss", expectedShape: [1, 1])[0]
 
@@ -266,9 +224,11 @@ public class ModelTrainer {
     }
 
     public func saveTrainingCheckpoint(to url: URL, metadata: [String : String] = [:]) throws {
-        let variables = net.checkpointVariables + parameters.map(\.history)
-        let writer = Safetensors(graph: graph, commandQueue: commandQueue)
-        try writer.save(variables, to: url, metadata: metadata)
+        var metadata = metadata
+        metadata["stepCount"] = String(stepCount)
+        metadata["modelVersion"] = "\(TensorArchive.versionNumber)"
+        let archive = try state.snapshot(from: graph, commandQueue: commandQueue, metadata: metadata)
+        try Safetensors.write(archive, to: url)
     }
 
     public func evaluateBatch(images: MPSGraphTensorData, labels: MPSGraphTensorData) -> BatchEvaluation {

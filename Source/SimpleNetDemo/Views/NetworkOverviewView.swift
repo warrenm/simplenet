@@ -104,11 +104,11 @@ class NetworkLayerView: NSView {
     private func makeCuboidImage(for shape: TensorShape) -> NSImage {
         precondition(shape.count == 4 && shape.allSatisfy { $0 > 0 })
 
-        // NHWC: use the same compressed scales for every layer. A 28x28 face
+        // NCHW: use the same compressed scales for every layer. A 28x28 face
         // is 32 points across; each doubling of channel count adds depth.
-        let faceWidth = 32 * sqrt(CGFloat(shape[2]) / 28)
-        let faceHeight = 32 * sqrt(CGFloat(shape[1]) / 28)
-        let depth = 1 + 3 * log2(CGFloat(shape[3]))
+        let faceWidth = 32 * sqrt(CGFloat(shape[3]) / 28)
+        let faceHeight = 32 * sqrt(CGFloat(shape[2]) / 28)
+        let depth = 1 + 3 * log2(CGFloat(shape[1]))
         let depthX = depth * 0.8
         let depthY = depth * 0.6
 
